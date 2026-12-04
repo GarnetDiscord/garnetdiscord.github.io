@@ -6,13 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Garnet – bot engine</title>
   <meta name="description"
-    content="Garnet is a self-hosted Discord bot engine. Download one jar, add your bot token, and switch features on or off in a single config file.">
+    content="Garnet is a self-hosted Discord bot engine, available for Java and Python. Choose your download, add your bot token, and configure your bot.">
   <meta name="theme-color" content="#F4EEEF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Garnet - the Discord bot engine">
   <meta property="og:description"
-    content="Run your own Discord bot. Download it, add your bot token, and switch features on or off in one config file.">
+    content="Run your own Discord bot with Garnet for Java or Python. Choose your download, add your bot token, and configure your bot.">
   <link rel="icon" type="image/png" href="Garnet.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -501,15 +501,16 @@
       <div>
         <p class="label">Self-hosted Discord bot engine</p>
         <h1>The Discord bot engine.</h1>
-        <p class="lede">Run your own Discord bot. Download it, add your bot token, and switch features on or off in one
-          config file.</p>
+        <p class="lede">Run your own Discord bot with Garnet for Java or Python. Choose a version, add your bot token,
+          and configure the features you want.</p>
         <div class="hero-actions">
-          <a class="btn" id="dl" href="#" aria-disabled="true">Download main.jar</a>
+          <a class="btn" id="dl-java" href="#" aria-disabled="true">Download Java (.jar)</a>
+          <a class="btn" id="dl-python" href="#" aria-disabled="true">Download Python (.pyz)</a>
           <a class="btn btn-secondary" href="https://discord.com/invite/ER6RB2w9jS" target="_blank" rel="noopener">Join
             our
             Discord</a>
         </div>
-        <p class="meta" id="meta">Version 1.0.1 · Requires Java 21 or newer</p>
+        <p class="meta">Available for Java 21+ and Python 3.10+.</p>
       </div>
       <img class="gem" src="Garnet.png" alt="Garnet logo" width="304" height="304">
     </div>
@@ -592,7 +593,10 @@
     </section>
 
     <section id="run" aria-labelledby="run-h">
-      <h2 id="run-h">Install in three steps</h2>
+      <h2 id="run-h">Get started</h2>
+      <p class="section-intro">Choose the Java or Python version and follow its setup steps.</p>
+      <h3>Java</h3>
+      <br>
       <ol class="steps">
         <li class="step">
           <h3>Download and check Java</h3>
@@ -628,23 +632,58 @@ bot-name: "My Bot"</code></pre><button class="copy" type="button"
           <p class="note">Keep your token private. Anyone who has it can control your bot.</p>
         </li>
       </ol>
+      <br>
+      <br>
+      <h3>Python</h3>
+      <br>
+      <ol class="steps">
+        <li class="step">
+          <h3>Download and check Python</h3>
+          <p>Download <strong>main.pyz</strong> into its own folder. Garnet needs Python 3.10 or newer with pip
+            available.</p>
+          <div class="code">
+            <pre><code>python --version
+python -m pip --version</code></pre><button class="copy" type="button"
+              data-copy="python --version&#10;python -m pip --version" aria-label="Copy Python version check commands">Copy</button>
+          </div>
+          <p class="note">On some systems, use <code>python3</code> instead of <code>python</code>.</p>
+        </li>
+        <li class="step">
+          <h3>Run it once</h3>
+          <p>Open a terminal in the same folder and start Garnet. On its first run, it creates a private environment
+            and installs the required packages.</p>
+          <div class="code">
+            <pre><code>python main.pyz</code></pre><button class="copy" type="button"
+              data-copy="python main.pyz" aria-label="Copy command: python main.pyz">Copy</button>
+          </div>
+          <p class="note">The first run needs an internet connection to install dependencies.</p>
+        </li>
+        <li class="step">
+          <h3>Add your token and start again</h3>
+          <p>The first run creates <code>config.yml</code>. Add your Discord bot token, save the file, then run the
+            command above again.</p>
+          <div class="code">
+            <pre><code>token: 'YOUR_BOT_TOKEN'
+bot-name: 'My Bot'</code></pre><button class="copy" type="button"
+              data-copy="token: 'YOUR_BOT_TOKEN'&#10;bot-name: 'My Bot'" aria-label="Copy example Python config">Copy</button>
+          </div>
+          <p class="note">Keep your token private. Anyone who has it can control your bot.</p>
+        </li>
+      </ol>
     </section>
 
     <section id="details" aria-labelledby="details-h">
-      <h2 id="details-h">Release details</h2>
+      <h2 id="details-h">Download details</h2>
       <dl>
-        <dt>Version</dt>
-        <dd>1.0.1</dd>
-        <dt>File</dt>
+        <dt>Java file</dt>
         <dd>main.jar</dd>
-        <dt>Java</dt>
-        <dd>21 or newer</dd>
+        <dt>Java requirement</dt>
+        <dd>Java 21 or newer</dd>
+        <dt>Python file</dt>
+        <dd>main.pyz</dd>
+        <dt>Python requirement</dt>
+        <dd>Python 3.10 or newer, with pip</dd>
       </dl>
-    </section>
-
-    <section id="more" aria-labelledby="more-h">
-      <h2 id="more-h">Other formats</h2>
-      <p>The .jar is the only download for now. Other packages will be listed here when they are available.</p>
     </section>
 
     <footer>
@@ -658,10 +697,21 @@ bot-name: "My Bot"</code></pre><button class="copy" type="button"
   </main>
   <script>
     var JAR_URL = "https://github.com/EnderKnight7op/Garnet/releases/latest/download/main.jar";
+    var PYTHON_URL = "https://github.com/EnderKnight7op/Garnet/releases/latest/download/main.pyz";
     (function () {
-      var dl = document.getElementById("dl");
-      if (JAR_URL) { dl.href = JAR_URL; dl.removeAttribute("aria-disabled"); }
-      else { dl.textContent = "Download link not set yet"; }
+      var downloads = [
+        { id: "dl-java", url: JAR_URL },
+        { id: "dl-python", url: PYTHON_URL }
+      ];
+      downloads.forEach(function (download) {
+        var link = document.getElementById(download.id);
+        if (download.url) {
+          link.href = download.url;
+          link.removeAttribute("aria-disabled");
+        } else {
+          link.textContent = "Download link not set yet";
+        }
+      });
 
       function flash(b, text) {
         b.textContent = text;
